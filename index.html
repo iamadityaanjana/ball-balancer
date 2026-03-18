@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2-DOF Ball Balancing Platform (PID)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="panel">
+        <h1>2-DOF Ball Balancer</h1>
+        <p>
+          The platform height is fixed (1 DOF constrained), and it tilts on two axes (X and Z).
+          PID control stabilizes the ball at the center.
+        </p>
+
+        <div class="controls">
+          <label>
+            <span>Target X</span>
+            <input id="targetX" type="range" min="-1.5" max="1.5" step="0.01" value="0" />
+            <output id="targetXOut">0.00</output>
+          </label>
+          <label>
+            <span>Target Z</span>
+            <input id="targetZ" type="range" min="-1.5" max="1.5" step="0.01" value="0" />
+            <output id="targetZOut">0.00</output>
+          </label>
+
+          <fieldset>
+            <legend>PID Gains</legend>
+            <label>
+              <span>Kp</span>
+              <input id="kp" type="number" step="0.1" value="6.0" />
+            </label>
+            <label>
+              <span>Ki</span>
+              <input id="ki" type="number" step="0.01" value="0.15" />
+            </label>
+            <label>
+              <span>Kd</span>
+              <input id="kd" type="number" step="0.1" value="3.5" />
+            </label>
+          </fieldset>
+
+          <label>
+            <span>Max Tilt (deg)</span>
+            <input id="maxTilt" type="range" min="3" max="20" step="1" value="12" />
+            <output id="maxTiltOut">12</output>
+          </label>
+
+          <div class="row">
+            <button id="dropBtn">Drop Ball</button>
+            <button id="centerBtn">Center Ball</button>
+            <button id="togglePidBtn">PID: ON</button>
+          </div>
+
+          <p class="hint">
+            Drag the ball with mouse to reposition it, then release to let PID balance it.
+          </p>
+        </div>
+
+        <div class="metrics">
+          <div><strong>Ball X:</strong> <span id="ballX">0.00</span></div>
+          <div><strong>Ball Z:</strong> <span id="ballZ">0.00</span></div>
+          <div><strong>Tilt X:</strong> <span id="tiltX">0.00</span>°</div>
+          <div><strong>Tilt Z:</strong> <span id="tiltZ">0.00</span>°</div>
+        </div>
+      </aside>
+
+      <main>
+        <canvas id="scene"></canvas>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
